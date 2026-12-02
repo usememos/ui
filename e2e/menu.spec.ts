@@ -173,6 +173,7 @@ test('Menu: 6px outer inset and 4px separator gaps, row-radius highlights, and a
 });
 
 test('Menu: a row with a description grows, keeps the check on the label line, and closes on click', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await open(page);
   await page.locator('#menu').getByRole('button', { name: 'Visibility' }).click();
   const workspace = page.getByRole('menuitemradio', { name: 'Workspace' });
