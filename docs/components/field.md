@@ -66,13 +66,13 @@ Base UI's props pass through: `name`, `invalid`, `disabled`, `validate`, `valida
   </Field.Root>
   ```
 - A radio group is one field: `Field.Root` holds `Fieldset.Root render={<RadioGroup />}`, and each radio sits in a `Field.Item`. See [RadioGroup](radio-group.md).
-- Stack fields `space-4` apart. Group them with a heading or a Fieldset. On a settings page, put horizontal Fields in a [List](list.md), one per Item.
+- Use the [form spacing](../layout.md#spacing) for related fields and the gap between groups. Group fields with a heading or a Fieldset. On a settings page, put horizontal Fields in a [List](list.md), one per Item.
 - Never use a placeholder as the only label.
 
 ## Style
 
 - Label: `label` style (14px, 500), `text`, `space-1` above the control. It stays 500 when it wraps a Checkbox, Switch or Radio, and in horizontal rows. A control's name is distinct from the value someone enters or selects, which stays 400.
-- Horizontal: a two-column grid. The label and description fill the first column; the control sits at the end, centered on them, `space-4` from the text. The error spans the row under them. In a Popover, the horizontal label uses `text-secondary`; in forms, settings pages and Dialogs it uses `text`. Vertical labels keep `text` in either context. See [Settings](../patterns.md#settings).
+- Horizontal: a two-column grid. The label and description fill the first column. The control sits at the end, centered on them, `space-4` from the text. In a narrow row, leave the setting name room to wrap and constrain the Select trigger so a long value ellipsizes with its chevron visible. The error spans the row under them. In a Popover, the horizontal label uses `text-secondary`; in forms, settings pages and Dialogs it uses `text`. Vertical labels keep `text` in either context. See [Settings](../patterns.md#settings).
 - Disabled labels use `text-disabled`, including inside a Popover, without changing weight. This applies when the Field is disabled or a directly wrapped Checkbox, Switch or Radio is individually disabled. Hover, focus, checked and invalid states do not change a label's contextual color; errors retain their separate `danger` text.
 - Description and error: `caption` (13px), `space-1` below the control. The error hides the description and turns the control's edge `danger`.
-- Fieldset: its options stack `space-3` apart. The legend (`label`) sits `space-2` above the first one, closer than the options are to each other, so it reads as their name.
+- The Fieldset legend uses `label`. Keep it closer to the first option than the options are to each other, following the [Fieldset spacing](../layout.md#spacing).

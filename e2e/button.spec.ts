@@ -108,12 +108,12 @@ test('does not move under reduced motion', async ({ page }) => {
   await page.mouse.up();
 });
 
-test('stays focusable while loading and keeps the label visible', async ({ page }) => {
+test('stays focusable and named while loading', async ({ page }) => {
   await open(page);
   const row = page.locator('#button [data-variant="neutral"]');
   const loading = row.locator('button[data-loading]');
   await expect(loading).toHaveAttribute('data-loading-visible', '');
-  await expect(loading.locator('.mu-button-label')).toHaveCSS('opacity', '1');
+  await expect(loading).toHaveAccessibleName('Save');
   await expect(loading).toHaveAttribute('aria-busy', 'true');
   await loading.focus();
   await expect(loading).toBeFocused();
@@ -136,12 +136,12 @@ test('delays only the spinner and keeps the label visible when work ends', async
   expect((await button.boundingBox())!.width).toBe(before);
   await page.clock.runFor(1);
   await expect(button.locator('.mu-spinner')).toHaveCount(1);
-  await expect(button.locator('.mu-button-label')).toHaveCSS('opacity', '1');
-  // A text-only button has no icon to swap: the Spinner goes before the label and the button widens.
+  await expect(button.locator('.mu-button-label')).toHaveCSS('opacity', '0');
+  await expect(button).toHaveAccessibleName('Save changes');
   const spinner = (await button.locator('.mu-spinner').boundingBox())!;
-  const label = (await button.locator('.mu-button-label').boundingBox())!;
-  expect(spinner.x + spinner.width).toBeLessThanOrEqual(label.x);
-  expect((await button.boundingBox())!.width).toBeGreaterThan(before);
+  const box = (await button.boundingBox())!;
+  expect(spinner.x + spinner.width / 2).toBeCloseTo(box.x + box.width / 2, 1);
+  expect(box.width).toBe(before);
   await page.clock.runFor(1200);
   await expect(button).not.toHaveAttribute('aria-busy', 'true');
   await expect(button.locator('.mu-spinner')).toHaveCount(0);
@@ -156,8 +156,6 @@ for (const theme of themes) {
       await page.clock.install({ time: 0 });
       await open(page, { theme, size });
       await page.clock.pauseAt(60_000);
-      // Buttons with an icon swap it for the Spinner; text-only buttons are covered above. A text-only
-      // button widening moves its neighbors, so positions are measured from each button's own edge.
       const buttons = page.locator('#button [data-loading-case]:not([data-loading-case="text"], [data-loading-case="long"])');
       const before = await buttons.evaluateAll((elements) => elements.map((element) => {
         const box = element.getBoundingClientRect();
@@ -252,7 +250,7 @@ test.describe('on a touch screen', () => {
     await page.clock.runFor(300);
     expect(await text.boundingBox()).toEqual(before[0]);
     expect(await icon.boundingBox()).toEqual(before[1]);
-    await expect(text.locator('.mu-button-label')).toHaveCSS('opacity', '1');
+    await expect(text.locator('.mu-button-label')).toHaveCSS('opacity', '0');
     await expect(text.locator('.mu-spinner')).toBeVisible();
     await expect(icon.locator('svg')).toHaveCount(0);
     await expect(icon.locator('.mu-spinner')).toBeVisible();

@@ -10,8 +10,8 @@
 .mu-drawer-backdrop[data-starting-style], .mu-drawer-backdrop[data-ending-style] { opacity: 0; }
 
 .mu-drawer-viewport { position: fixed; inset: 0; z-index: var(--mu-layer-overlay); display: flex; }
-.mu-drawer-left { justify-content: flex-start; }
-.mu-drawer-right { justify-content: flex-end; }
+.mu-drawer-left { justify-content: left; }
+.mu-drawer-right { justify-content: right; }
 .mu-drawer-bottom { align-items: flex-end; }
 
 .mu-drawer-popup {
@@ -62,3 +62,5 @@
   .mu-drawer-popup, .mu-drawer-backdrop { transition: none; }
   .mu-drawer-popup[data-starting-style], .mu-drawer-popup[data-ending-style] { translate: none; opacity: 0; }
 }
+
+:where(.mu-drawer-popup:not(.mu-drawer-bare) > .mu-drawer-content) > .mu-field-root + .mu-field-root { margin-block-start: calc(-1 * var(--mu-space-1)); }

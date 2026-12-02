@@ -9,7 +9,7 @@
   max-width: min(var(--mu-menu-max-width), var(--available-width, 100vw));
   max-height: var(--available-height);
   overflow-y: auto;
-  /* Shared 6px floating-list inset. Separators take the same space. */
+  /* Shared 6px floating-list inset, including the actual border. */
   padding: calc(var(--mu-radius-xl) - var(--mu-radius-md) - var(--mu-popup-border-width));
   outline: 0;
 }
@@ -58,5 +58,4 @@
 .mu-menu-indicator > svg { color: var(--mu-text); }
 .mu-menu-item > svg:last-child { margin-inline-end: calc(var(--mu-row-padding-icon) - var(--mu-row-padding)); }
 
-.mu-menu-group-label { padding: var(--mu-space-2) var(--mu-space-2) var(--mu-space-1); color: var(--mu-text-secondary); }
-.mu-menu-separator { height: 1px; margin: calc(var(--mu-radius-xl) - var(--mu-radius-md)) calc(var(--mu-popup-border-width, 1px) + var(--mu-radius-md) - var(--mu-radius-xl)); background-color: var(--mu-line); }
+.mu-menu-separator { margin-inline: calc(var(--mu-popup-border-width, 1px) + var(--mu-radius-md) - var(--mu-radius-xl)); }

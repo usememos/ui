@@ -30,7 +30,8 @@ Wraps Base UI's [Input](https://base-ui.com/react/components/input), so inside a
 ## Rules
 
 - Provide a `Field.Label` or `aria-label`. Never a placeholder alone.
-- `prefix` and `suffix` hold an icon, a short word or a small ghost Button.
+- Clicking or tapping an enabled Input's padding, decorative prefix or unit suffix focuses its native input. Clicking the text itself preserves native caret placement and selection. A disabled input stays unfocusable.
+- An interactive prefix or suffix, such as a Clear or Copy button, handles its own activation and focus. Its padding belongs to that action.
 - `sm` for filters inside panels, `md` everywhere else.
 - An app's own one-line field, such as a tag input around a native `<input>`, takes `inputClasses()` on its box: typing focus keeps the edge unchanged, and `aria-invalid="true"` or `aria-disabled="true"` on the box show those states. See [Class functions](../custom-components.md#class-functions).
 

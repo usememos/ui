@@ -46,6 +46,7 @@ Base UI's props pass through: `open`, `defaultOpen`, `onOpenChange`, `modal` on 
 
 - Use it for a few controls that belong to one thing. For a list of actions, use [Menu](menu.md). For a decision that blocks the page, use [Dialog](dialog.md).
 - Give it a `Popover.Title`, or `aria-label` on the popup.
+- Both panel and list popovers fit the height available on the side Base UI chooses after placement. When the content is taller, scroll it inside the popup. Keep each control at its documented height and bring focused controls into view so the last action is reachable by keyboard, wheel and touch.
 - `variant="list"` is for a panel made of rows, such as an account panel (a name, then links) or a scope picker with a header. Draw the rows with `menuClasses().item` and the lines between them with `menuClasses().separator`. These rows use Menu's fixed density, including 28px height, without `mu-compact`. When the rows are only actions, use a [Menu](menu.md) instead.
 - A row that opens a list of choices beside the panel (Theme, Language) is its own `Menu.Root`: the row is the `Menu.Trigger` (`openOnHover`, `render={<button className={menuClasses().item} />}`), and its `Menu.Popup` takes `side="inline-end" align="start"`. The first choice lines up with the row, and the Menu overlaps the panel's outer edge by 2px using [menu depth](../depth.md#menu-layers). The panel keeps its flat surface. The row and its Menu use the same fixed density.
 - The panel's size context is always md: sized controls inside it ignore the size of the Root around the Popover (a sm toolbar). Pass `size` to a sized control inside only when it should differ. Menu and rows drawn with `menuClasses()` keep their fixed density.
@@ -57,7 +58,7 @@ Base UI's props pass through: `open`, `defaultOpen`, `onOpenChange`, `modal` on 
 - `mu-popup` (`surface`, a 1px `edge`, `radius-xl`), `space-4` padding, `popover-width` wide. Children stack `space-3` apart.
 - Horizontal Field labels are 500 in `text-secondary`; selected and entered values remain 400 in `text`. Vertical Field labels stay 500 in `text`. Disabled labels keep `text-disabled`, and state changes never promote a setting name's color. See [Settings](../patterns.md#settings).
 - Title: `label`. Description: `caption` in `text-secondary`, `space-1` under the title.
-- `list`: 6px padding and no gap, like a Menu. Rows use the [floating-list item contract](../layout.md#floating-list-items). A title and description use the same 8px inline padding as text-only rows, with `space-2` above the title and below the description; they do not reserve a leading icon column.
+- `list`: 6px padding and no gap, like a Menu. Rows use the [floating-list item contract](../layout.md#floating-list-items). A title and description use the same 8px inline padding as text-only rows, with `space-2` above the title and below the description. When a separator follows the header, it supplies the gap below the text. The header starts at the text-only row inset.
 - Opening and closing use the shared [Motion](../motion.md) fade and `space-1` offset over `duration-fade`. Both are immediate under reduced motion.
 
 
@@ -143,7 +144,7 @@ function CompactReactions({ reactions, onPressedChange }: {
 }
 ```
 
-The remaining CSS describes content and layout, not control colors, borders, focus or disabled states. Put it in the app's stylesheet, after the library (or in a later cascade layer). `Popover.Popup` supplies the surface and viewport collision constraints; keep its `max-width`. Its size context is md even if the trigger is sm. `mu-compact` must be on the popup itself because it is portaled.
+The remaining CSS describes content and layout, not control colors, borders, focus or disabled states. Put it in the app's stylesheet, after the library (or in a later cascade layer). `Popover.Popup` supplies the surface and viewport collision constraints. Preserve its available-width and available-height limits. Its size context is md even if the trigger is sm. `mu-compact` must be on the popup itself because it is portaled.
 
 ```css
 .reaction-strip { display: flex; flex-wrap: wrap; align-items: center; gap: var(--mu-space-1); }

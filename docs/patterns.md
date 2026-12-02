@@ -14,7 +14,7 @@ How the components go together. Each product builds its screens from these patte
 ## Form
 
 - Use a native `<form>` or Base UI Form with this package’s Field, Fieldset and Button. The product owns submission and validation policy.
-- Fields stack `space-4` apart with the label above the control.
+- Place the label above its control. Use the [form spacing](layout.md#spacing) between fields that answer related questions, such as a token’s description and expiry. Use the group gap when the subject changes.
 - Related checkboxes or switches sit in a `Fieldset`.
 - Actions go at the end, right-aligned: a ghost Cancel, then the primary.
 - A form that saves at once (settings) uses switches and has no Save button. A form with a Save button uses checkboxes.

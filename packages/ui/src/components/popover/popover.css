@@ -6,9 +6,13 @@
   box-sizing: border-box;
   width: var(--mu-popover-width);
   max-width: var(--available-width);
+  max-height: var(--available-height);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: calc(var(--mu-space-4) - 1px);
   outline: 0;
 }
+.mu-popover-popup > * { flex-shrink: 0; }
 .mu-popover-title { margin: 0; color: var(--mu-text); }
 .mu-popover-description { margin: calc(-1 * var(--mu-space-2)) 0 0; color: var(--mu-text-secondary); }
 
@@ -16,3 +20,5 @@
 .mu-popover-list { gap: 0; padding: calc(var(--mu-radius-xl) - var(--mu-radius-md) - 1px); }
 .mu-popover-list > .mu-popover-title { padding: var(--mu-space-2) var(--mu-space-2) 0; }
 .mu-popover-list > .mu-popover-description { margin: 0; padding: 0 var(--mu-space-2) var(--mu-space-2); }
+.mu-popover-list > .mu-popover-description:where(:has(+ .mu-menu-separator)) { padding-block-end: 0; }
+.mu-popover-list > :where(.mu-menu-separator) + .mu-popover-title { padding-block-start: 0; }

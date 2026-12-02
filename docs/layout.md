@@ -45,7 +45,8 @@ Select and Combobox keep `sm | md`: their list rows use 28px at sm and 32px at m
 
 - Leading icons keep the same 8px inset as text-only items; do not apply the control's 2px icon-side reduction. This keeps the row's content edge independent of its children.
 - A standalone trailing icon in a Menu row uses the control's shared 2px optical correction toward the inline end. This applies to built-in submenu arrows and app-supplied trailing icons alike. Icons keep their size-row square; do not add offsets for individual glyphs. Wrapped selection checks keep the ordinary 8px end inset.
-- Menu and Select popups, Combobox lists and list Popovers keep 6px outer padding, including the surface border. A list Popover's title and description use the same 8px inline padding as its rows. Separators retain their 6px block spacing and extend to the surface edges.
+- Menu and Select popups, Combobox lists and list Popovers keep 6px outer padding, including the surface border. A list Popover's title and description use the same 8px inline padding as its rows.
+- A group separator is a 1px `line` with `space-1` (4px) above and below. Between two rows, their highlight boxes are 9px apart. The line extends to the inner edge of the surface border on both sides. This applies to `Menu.Separator`, `Select.Separator`, `Combobox.Separator` and `menuClasses().separator`, including in a list Popover. Where a separator meets a group heading or a list Popover header, the separator supplies the full 4px gap to the adjacent text line box. Omit the heading or header padding on that side.
 - Menu's fine edge changes with display density; padding compensates so that its outer inset stays 6px. Cascading Menu surfaces overlap by `inset` (2px) while the first row stays aligned with its trigger; see [Menu layers](depth.md#menu-layers). This overlap is an optical surface relationship, not a layout gap or another control size.
 - Row heights and padding are the same for mouse and touch input. Combobox grid cells keep their square-cell layout instead of list-item padding.
 - Triggers, text fields, boxed List rows and panel Popovers keep their own spacing contracts. Apps reuse the list classes instead of adding another layer of horizontal padding.
@@ -63,6 +64,10 @@ Documented padding measures from a part's outer border edge to its content box, 
 | Content gap | Adjacent content boxes; no container border is added |
 
 A boxed row collection's perimeter counts once in its outer rows/columns. Internal cell padding is measured from the cell edge; dividers separate rows and do not add horizontal indentation. At the same size, boxed records and tables share their outer content edge. Measure SVG squares, not the painted glyph inside a viewBox. Only the shared optical corrections above may move those squares.
+
+### Reading direction
+
+Start and end follow the component's reading direction. Inline start is left in LTR and right in RTL. Place the part, reserve its space and measure its travel from the same edge. This keeps the [Switch](components/switch.md) thumb inside its track, the [Dialog](components/dialog.md) close button clear of its title and the [Drawer](components/drawer.md) attached to its opening edge.
 
 ### Row anatomy
 
@@ -84,10 +89,10 @@ Layout spacing comes from one ladder of nine steps, and each step has a job. Two
 
 | Token | Value | Job | Where |
 | --- | --- | --- | --- |
-| `space-1` | 4px | Parts of one thing | Label to control, title to description, control to hint; the gap between sm controls |
-| `space-2` | 8px | Controls side by side; a title to its list | Buttons in a row, tags, a section title to its List, a Fieldset legend to its options, the lines of an entry |
-| `space-3` | 12px | Rows in a set; blocks on a small surface | Options in a Fieldset or RadioGroup, blocks in a Popover or Toast |
-| `space-4` | 16px | Blocks in a container | Fields in a form, two blocks of one section; padding of popovers; page padding on phones |
+| `space-1` | 4px | Parts of one thing | Label to control, legend to first option, title to description, control to hint; the gap between sm controls |
+| `space-2` | 8px | Controls side by side; a title to its list | Buttons in a row, tags, a section title to its List, stacked options in a Fieldset or RadioGroup, the lines of an entry |
+| `space-3` | 12px | Rows in a set; blocks on a small surface | Related fields in one form section, blocks in a Popover or Toast |
+| `space-4` | 16px | Blocks in a container | Form groups, two blocks of one section; padding of popovers; page padding on phones |
 | `space-5` | 20px | Padding of big surfaces | Padding of dialogs and drawers. Between other things use 16 or 24 |
 | `space-6` | 24px | Groups | Sections and entries on a page, content to its footer; page padding on desktop |
 | `space-8` | 32px | Regions of a page | A page header band to the content, one column to the next; above and below an empty state |
@@ -98,15 +103,20 @@ Layout spacing comes from one ladder of nine steps, and each step has a job. Two
 - Inside a control the size row sets the spacing (see [Control sizes](#control-sizes)): 6px between an md icon and its text, 6px of padding at xs, and 2px less padding on a control's icon side. Floating lists use the separate item contract above and a 6px outer inset. These are optical values of the control, not layout steps. Don't use 6px or 10px between things.
 - `space-8`, `space-12` and `space-16` are for page and viewport layout, never ordinary padding or gaps inside controls and panels. Overlay viewports may reserve this space around a panel.
 
-Every surface follows the same two tiers. Big surfaces pad `space-5` and stack `space-4`; small ones pad `space-4` and stack `space-3`.
+Dialog and Drawer panels use a 20px inset and a 16px gap between blocks. Panel Popovers use a 16px inset and a 12px gap. Within those panels, related fields and options follow the same spacing as they do in a page form.
 
 | Surface | Padding | Between blocks | Title to description | Content to footer |
 | --- | --- | --- | --- | --- |
 | Dialog, Drawer | 20px | 16px | 4px | 24px |
 | Popover | 16px | 12px | 4px | |
 | Toast | 12px, 16px at the start | 12px | 0: one block of text | |
-| Fieldset | | 12px | 8px from the legend to its options | |
+| Form section | | 12px between related fields, 16px between groups | | |
+| Fieldset or RadioGroup | | 8px between stacked options | 4px from the legend to the first option | |
 | Field | | 4px between label, control and hint | | |
+
+A field's hint or visible error belongs inside that field. Measure the 12px gap to the next related field from the bottom of the last visible part. For horizontal radio groups, allow 16px between choices on the same line and 8px between wrapped lines.
+
+Boxed List rows use an 8px block inset at sm and md. Keep 12px inline at sm and 16px at md so labels align with the outer columns of a bordered Table. A description, a wrapped label or a taller control grows the row by its own height.
 
 The playground's component sections exercise size rows, insets and prop combinations. Focused option-row fixtures cover missing icons, long content and disabled saved choices across actions, choices and filtering. Browser assertions check measured edges and cross-component alignment; Linux screenshots check each component and open overlay. See [Component verification](testing.md).
 

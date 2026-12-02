@@ -2,6 +2,13 @@
 
 Changes to `@usememos/ui` that an app can see. New entries go under "Unreleased"; when a release ships, that heading becomes its version (see "Releasing" in `AGENTS.md`). Breaking changes are also marked with `!` in their commit.
 
+## Unreleased
+
+- Related fields, choice groups, boxed lists and floating-list separators use tighter spacing. Long Select values leave room for the setting name.
+- Popovers scroll within the available height. Toasts wrap long URLs and filenames.
+- Input decorations and padding focus the field. Text-only loading buttons keep their width.
+- Vertical Tabs stack their labels and highlight the selected tab. Switches, dialog close buttons and side drawers follow the reading direction.
+
 ## 26.11.26
 
 Published 23 November 2026.

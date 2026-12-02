@@ -1,6 +1,6 @@
 /* RadioGroup and Radio: round wells; the chosen one is a flat primary circle with a dot. See docs/components/radio-group.md. */
-.mu-radio-group { display: flex; flex-direction: column; align-items: flex-start; gap: var(--mu-space-3); }
-.mu-radio-group[data-orientation="horizontal"] { flex-direction: row; flex-wrap: wrap; gap: var(--mu-space-3) var(--mu-space-4); }
+.mu-radio-group { display: flex; flex-direction: column; align-items: flex-start; gap: var(--mu-space-2); }
+.mu-radio-group[data-orientation="horizontal"] { flex-direction: row; flex-wrap: wrap; gap: var(--mu-space-2) var(--mu-space-4); }
 /* A legend in a horizontal group takes its own line above the radios. */
 .mu-radio-group[data-orientation="horizontal"] > .mu-fieldset-legend { flex-basis: 100%; }
 

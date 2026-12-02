@@ -22,8 +22,7 @@ export interface InputClassesOptions {
 
 /**
  * The classes that make an element look like an Input's box. Use them on an
- * app's own one-line field, such as a tag input: focus inside the element
- * shows the ring, and `aria-invalid="true"` or `aria-disabled="true"` on it
+ * app's own one-line field, such as a tag input: typing keeps the normal edge, and `aria-invalid="true"` or `aria-disabled="true"` on it
  * shows those states. See docs/custom-components.md.
  */
 export function inputClasses({ size = 'md' }: InputClassesOptions = {}) {
@@ -37,7 +36,17 @@ export function inputClasses({ size = 'md' }: InputClassesOptions = {}) {
 export const Input = forwardRef<HTMLInputElement, InputProps>(function Input({ size, prefix, suffix, className, style, ...props }, ref) {
   const resolved = useRowSize(size);
   return (
-    <span className={cx(inputClasses({ size: resolved }), className)} style={style}>
+    <span
+      className={cx(inputClasses({ size: resolved }), className)}
+      style={style}
+      onClick={(event) => {
+        const box = event.currentTarget;
+        const target = event.target as Element;
+        const control = target.closest('input, button, a[href], select, textarea, [tabindex], [contenteditable="true"], [role="button"]');
+        if (event.defaultPrevented || !box.contains(target) || (control && box.contains(control))) return;
+        box.querySelector<HTMLInputElement>(':scope > .mu-input')?.focus();
+      }}
+    >
       {prefix !== undefined ? <span className="mu-input-prefix">{prefix}</span> : null}
       <BaseInput ref={ref} {...props} className="mu-input" />
       {suffix !== undefined ? <span className="mu-input-suffix">{suffix}</span> : null}

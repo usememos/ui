@@ -34,7 +34,7 @@
   transition: opacity var(--mu-duration-settle) var(--mu-ease-out), translate var(--mu-duration-settle) var(--mu-ease-out);
 }
 .mu-dialog-popup[data-starting-style], .mu-dialog-popup[data-ending-style] { opacity: 0; translate: 0 var(--mu-space-1); }
-/* Room for the X at the top right. */
+/* Room for the X at the inline end. */
 .mu-dialog-popup:where(:has(> .mu-dialog-x)) > .mu-dialog-title { padding-inline-end: var(--mu-space-6); }
 
 /* Bare: the content runs edge to edge and is clipped to the radius. The content sets its own padding, and closes with Escape or its own Close. */
@@ -48,7 +48,7 @@
 .mu-dialog-title { margin: 0; color: var(--mu-text); }
 /* The description sits space-1 under the title: the popup's gap less space-3. */
 .mu-dialog-description { margin: calc(-1 * var(--mu-space-3)) 0 0; color: var(--mu-text-secondary); }
-.mu-dialog-x { position: absolute; top: var(--mu-space-4); right: var(--mu-space-4); }
+.mu-dialog-x { position: absolute; top: var(--mu-space-4); inset-inline-end: var(--mu-space-4); }
 .mu-dialog-footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--mu-space-2); margin-top: var(--mu-space-2); }
 
 /* Below breakpoint-sm (640px): a sheet that slides up from the bottom, with full-width stacked buttons. */
@@ -71,3 +71,5 @@
   .mu-dialog-popup[data-starting-style], .mu-dialog-popup[data-ending-style],
   .mu-dialog-sheet > .mu-dialog-popup[data-starting-style], .mu-dialog-sheet > .mu-dialog-popup[data-ending-style] { translate: none; }
 }
+
+:where(.mu-dialog-popup:not(.mu-dialog-bare)) > .mu-field-root + .mu-field-root { margin-block-start: calc(-1 * var(--mu-space-1)); }

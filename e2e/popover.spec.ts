@@ -67,3 +67,32 @@ test('Popover list: a row\'s Menu that opens upward lines its last choice up wit
   const [rowBox, last] = await Promise.all([row.boundingBox(), menu.getByRole('menuitemradio').last().boundingBox()]);
   expect(last!.y + last!.height).toBeCloseTo(rowBox!.y + rowBox!.height, 0);
 });
+
+for (const name of ['Share', 'Account']) {
+  test(`Popover: ${name} keeps its last control reachable in a short viewport`, async ({ page, browserName }) => {
+    await page.setViewportSize({ width: 390, height: 190 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await open(page);
+    await page.locator('#popover').getByRole('button', { name, exact: true }).click();
+    const popup = page.locator('.mu-popover-popup');
+    const last = name === 'Share' ? popup.getByRole('switch') : popup.getByRole('link', { name: 'Sign out' });
+    await expect.poll(() => popup.evaluate(el => el.scrollHeight > el.clientHeight)).toBe(true);
+    const box = (await popup.boundingBox())!;
+    expect(box.y).toBeGreaterThanOrEqual(0);
+    expect(box.y + box.height).toBeLessThanOrEqual(190);
+    await popup.hover();
+    await page.mouse.wheel(0, 200);
+    await expect.poll(() => popup.evaluate(el => el.scrollTop)).toBeGreaterThan(0);
+    const first = name === 'Share' ? popup.getByRole('textbox') : popup.getByRole('button', { name: 'Settings' });
+    await first.focus();
+    await page.keyboard.press('Tab');
+    // macOS WebKit uses Option+Tab to include links in sequential navigation.
+    const tabToLink = name === 'Account' && browserName === 'webkit' && process.platform === 'darwin';
+    await page.keyboard.press(tabToLink ? 'Alt+Tab' : 'Tab');
+    await expect(last).toBeFocused();
+    await expect(last).toBeInViewport({ ratio: 1 });
+    expect(await popup.evaluate(el => el.scrollTop)).toBeGreaterThan(0);
+    await page.keyboard.press('Escape');
+    await expect(popup).toBeHidden();
+  });
+}

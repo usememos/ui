@@ -14,15 +14,30 @@ const itemBox = (well: Locator, item: Locator) =>
 test('Tabs: arrow keys move between tabs and the key follows', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await open(page);
-  const list = page.locator('#tabs [role="tablist"]');
+  const list = page.getByRole('tablist', { name: 'Settings sections' });
   const tabs = list.getByRole('tab');
   await tabs.first().focus();
   await page.keyboard.press('ArrowRight');
   await expect(tabs.nth(1)).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
-  await expect(page.locator('#tabs [role="tabpanel"]:not([inert])')).toHaveText('What we tell you about, and how.');
+  await expect(page.getByRole('tabpanel', { name: 'Notifications' })).toHaveText('What we tell you about, and how.');
   expect(await keyBox(list)).toEqual(await itemBox(list, tabs.nth(1)));
   await page.keyboard.press('ArrowLeft');
   await expect(tabs.first()).toBeFocused();
+});
+
+test('vertical tabs move down the column and the indicator fits the selected tab', async ({ page }) => {
+  await open(page);
+  const list = page.getByRole('tablist', { name: 'Report sections' });
+  const first = list.getByRole('tab', { name: 'Overview' });
+  const next = list.getByRole('tab', { name: 'History' });
+  await first.focus();
+  await page.keyboard.press('ArrowDown');
+  await expect(next).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('tabpanel', { name: 'History' })).toBeVisible();
+  const box = (await next.boundingBox())!;
+  expect(box.y).toBeGreaterThan((await first.boundingBox())!.y);
+  await expect.poll(() => list.locator('.mu-tabs-indicator').boundingBox()).toEqual(box);
 });

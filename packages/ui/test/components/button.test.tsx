@@ -140,13 +140,13 @@ describe('Button loading feedback', () => {
     expect(button.hasAttribute('data-loading')).toBe(false);
   });
 
-  it('puts the spinner before the label of a text-only button', () => {
+  it('retains the label while showing a centered spinner on a text-only button', () => {
     vi.useFakeTimers();
     const { container, unmount } = render(<Button loading>Save</Button>);
     try {
       act(() => vi.advanceTimersByTime(300));
       const button = container.querySelector('button')!;
-      expect(button.firstElementChild?.className).toBe('mu-spinner');
+      expect(button.firstElementChild?.classList.contains('mu-button-spinner-centered')).toBe(true);
       expect(button.lastElementChild?.className).toBe('mu-button-label');
     } finally {
       unmount();

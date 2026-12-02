@@ -31,7 +31,7 @@
   pointer-events: none;
 }
 .mu-toggle-group.mu-segmented:not([data-keyed]) > .mu-segmented-key { display: none; }
-.mu-tabs-indicator { --key-left: var(--active-tab-left); --key-width: var(--active-tab-width); }
+.mu-tabs-indicator { --key-left: var(--active-tab-left); --key-width: var(--active-tab-width); top: var(--active-tab-top); bottom: auto; height: var(--active-tab-height); }
 
 /* Items: labels only change color, never weight, so they don't shift. */
 .mu-segmented-item, .mu-segmented > .mu-toggle {
@@ -66,6 +66,7 @@
 
 .mu-tabs-root { display: flex; flex-direction: column; gap: var(--mu-space-4); }
 .mu-tabs-list { align-self: flex-start; }
+.mu-tabs-list[data-orientation="vertical"] { flex-direction: column; }
 .mu-tabs-panel { border: var(--mu-focus-edge-width) solid transparent; border-radius: var(--mu-radius-sm); }
 
 @media (forced-colors: active) {

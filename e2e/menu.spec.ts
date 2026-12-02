@@ -147,7 +147,7 @@ for (const theme of themes) {
   });
 }
 
-test('Menu: 6px padding and separators, row-radius highlights, and a width between menu-width and menu-max-width', async ({ page }) => {
+test('Menu: 6px outer inset and 4px separator gaps, row-radius highlights, and a width between menu-width and menu-max-width', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const size of ['sm', 'md'] as const) {
     await open(page, { size });
@@ -156,8 +156,8 @@ test('Menu: 6px padding and separators, row-radius highlights, and a width betwe
     expect(await menu.evaluate((element) => { const style = getComputedStyle(element); return parseFloat(style.paddingTop) + parseFloat(style.borderTopWidth); })).toBe(6);
     await expect(page.getByRole('menuitem', { name: /Pin/ })).toHaveCSS('border-radius', '4px');
     const separator = menu.getByRole('separator');
-    await expect(separator).toHaveCSS('margin-top', '6px');
-    await expect(separator).toHaveCSS('margin-bottom', '6px');
+    await expect(separator).toHaveCSS('margin-top', '4px');
+    await expect(separator).toHaveCSS('margin-bottom', '4px');
     // Short labels: the menu sits at its 160px floor, not the old 200px.
     expect(Math.round((await menu.boundingBox())!.width)).toBe(160);
     await page.keyboard.press('Escape');
@@ -173,6 +173,7 @@ test('Menu: 6px padding and separators, row-radius highlights, and a width betwe
 });
 
 test('Menu: a row with a description grows, keeps the check on the label line, and closes on click', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await open(page);
   await page.locator('#menu').getByRole('button', { name: 'Visibility' }).click();
   const workspace = page.getByRole('menuitemradio', { name: 'Workspace' });

@@ -29,6 +29,7 @@
   transition: translate var(--mu-duration-settle) var(--mu-ease-settle);
 }
 .mu-switch-thumb[data-checked] { translate: calc(var(--switch-w) - var(--switch-h)) 0; background-color: var(--mu-on-primary); }
+.mu-switch-thumb[data-checked]:dir(rtl) { translate: calc(var(--switch-h) - var(--switch-w)) 0; }
 .mu-switch[data-disabled] > .mu-switch-thumb { background-color: var(--mu-text-disabled); }
 
 @media (prefers-reduced-motion: reduce) {
