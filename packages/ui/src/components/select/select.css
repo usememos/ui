@@ -42,8 +42,8 @@
 .mu-select-item-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .mu-select-indicator { display: grid; flex: none; place-items: center; width: var(--mu-row-icon); height: var(--mu-row-icon); margin-inline-start: var(--mu-space-2); color: var(--mu-text); }
 
-.mu-select-group-label { padding: var(--mu-space-2) var(--mu-space-2) var(--mu-space-1); color: var(--mu-text-secondary); }
-.mu-select-separator { height: 1px; margin: calc(var(--mu-radius-xl) - var(--mu-radius-md)) calc(1px + var(--mu-radius-md) - var(--mu-radius-xl)); background-color: var(--mu-line); }
+.mu-select-group-label { padding: var(--mu-group-label-start, var(--mu-space-2)) var(--mu-space-2) var(--mu-space-1); color: var(--mu-text-secondary); }
+.mu-select-separator { height: 1px; margin: var(--mu-space-1) calc(1px + var(--mu-radius-md) - var(--mu-radius-xl)); background-color: var(--mu-line); }
 .mu-select-scroll-arrow { display: grid; flex: none; place-items: center; height: var(--mu-space-4); color: var(--mu-text-secondary); }
 
 .mu-select-trigger[data-disabled] :where(.mu-select-value, .mu-select-icon) { color: var(--mu-text-disabled); }

@@ -26,7 +26,7 @@ export function ComboboxSection({ size }: SectionProps<RowSize>) {
   const { contains } = Combobox.useFilter();
   const found = icons.filter((item) => contains(item.label, query));
   return (
-    <div style={{ display: 'grid', gap: 16, maxWidth: 240 }}>
+    <div style={{ display: 'grid', gap: 'var(--mu-space-3)', maxWidth: 240 }}>
       <Field.Root>
         <Field.Label>Tag</Field.Label>
         <Combobox.Root size={size} items={tags}>

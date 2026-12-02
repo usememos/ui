@@ -67,5 +67,5 @@
 /* Base UI keeps Empty mounted so screen readers hear it; it only takes room when it has text. */
 .mu-combobox-empty:not(:empty) { padding: var(--mu-space-3) var(--mu-space-4); color: var(--mu-text-secondary); }
 
-.mu-combobox-group-label { padding: var(--mu-space-2) var(--mu-space-2) var(--mu-space-1); color: var(--mu-text-secondary); }
-.mu-combobox-separator { height: 1px; margin: calc(var(--mu-radius-xl) - var(--mu-radius-md)) calc(1px + var(--mu-radius-md) - var(--mu-radius-xl)); background-color: var(--mu-line); }
+.mu-combobox-group-label { padding: var(--mu-group-label-start, var(--mu-space-2)) var(--mu-space-2) var(--mu-space-1); color: var(--mu-text-secondary); }
+.mu-combobox-separator { height: 1px; margin: var(--mu-space-1) calc(1px + var(--mu-radius-md) - var(--mu-radius-xl)); background-color: var(--mu-line); }

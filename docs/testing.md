@@ -34,7 +34,22 @@ Size/tone fixtures show the supported API, not a recommendation for every use of
 
 For Menu's [fixed density](components/menu.md), verify that xs, sm and md triggers and surrounding size contexts all open the same 28px rows with 13 / 18px text, 14px icons and 4px row corners. Cover root menus, submenus, `menuClasses()` popups and `menuClasses().item` rows inside list Popovers, including `mu-compact` ancestors. Description rows grow to fit content. Keep Select and Combobox size assertions separate; they still support sm and md.
 
+For [form and list spacing](layout.md#spacing), measure a legend and three stacked options, two related fields with a hint or error, and a settings List with a Switch, a description and a Select. Measure each gap between the adjacent boxes. Check a wrapped choice and a two-line settings row at a narrow width to verify that the content can grow.
+
+For [floating-list separators](layout.md#floating-list-items), measure from the preceding row's bottom edge to the line and from the line to the next row's top edge. Cover Menu, Select, Combobox and a list built with `menuClasses().separator`. Include a menu with several short groups so cumulative spacing is visible. At a group heading or list Popover header, measure to the text line box to catch padding added to the separator gap.
+
 For [Menu layers](depth.md#menu-layers), measure the 2px overlap on both sides, after collision flipping and in RTL, and retain first-row alignment (last-row alignment when opening upward). At 1x and 2x display density, check the real edge width, 6px outer inset and separator bleed. Verify pointer travel into a submenu, keyboard focus return, root versus nested depth, unchanged flat surfaces in other families, and the forced-colors 1px edge with no shadow. Menu screenshots include 32px of surrounding page where the viewport permits, so the shadow and composed seam are visible; do not crop them to the popup's border box.
+
+### Interaction and fitting checks
+
+| Fixture | What to verify |
+| --- | --- |
+| Panel and list Popovers in a short viewport | Compare the popup bounds with the available height after placement. Scroll to the last action with wheel or touch, then reach it by keyboard and activate it. |
+| Switch, Dialog and side Drawer in LTR and RTL | Measure the thumb inset in both states and check a wrapped title against the close button. Open both drawer sides and dismiss each toward its attached edge. |
+| Input with a search icon, unit or action | Click the icon, unit and padding and type into the field. Activate a suffix button once. Check that an ordinary text click still places the caret and that a disabled input cannot receive focus. |
+| Toast and settings Field at 320px wide | Use a URL long enough to wrap inside a Toast. Verify its last line is visible with the action and close button present. With a long Select value, check that the setting name has room to wrap and the chevron stays visible. |
+| Horizontal and vertical Tabs | Compare tab positions and the selected key with the tablist orientation. Move focus using the arrow keys for that axis and verify the panel after activation. |
+| A loading Button beside another action | Compare both bounding boxes before activation, during the delay, with the Spinner visible and after completion. Check the accessible name of a text-only Button while its Spinner is visible. |
 
 ## Changing the API or fixtures
 

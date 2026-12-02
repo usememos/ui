@@ -51,4 +51,4 @@ Base UI's props pass through: `value`, `defaultValue`, `onValueChange`, `disable
 
 - Each radio is a round well; the chosen one is a flat `primary` circle with an `on-primary` dot.
 - The dot changes immediately with selection. Neither the control nor the dot scales on press or selection.
-- Vertical: `space-3` apart. Horizontal: `space-4` apart, with the legend on its own line above. The legend sits `space-2` above the radios.
+- Use the [option spacing](../layout.md#spacing) for stacked and wrapped rows. A horizontal group puts its legend on a line of its own above the choices.

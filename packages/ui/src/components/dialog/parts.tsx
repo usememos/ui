@@ -35,7 +35,7 @@ export interface FooterProps extends HTMLAttributes<HTMLDivElement> {}
 
 /**
  * Builds the styled parts on Base UI's Dialog or AlertDialog, which share
- * their anatomy. `closeButton` adds the X at the top right of the popup.
+ * their anatomy. `closeButton` adds the X at the top inline end of the popup.
  */
 export function createDialogParts(Base: typeof BaseDialog, name: 'dialog' | 'alert-dialog', closeButton: boolean) {
   const Trigger = forwardRef<HTMLButtonElement, TriggerProps>(function DialogTrigger({ className, ...props }, ref) {

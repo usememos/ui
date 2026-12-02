@@ -84,7 +84,7 @@ Base UI's props pass through: `open`, `defaultOpen`, `onOpenChange`, `modal` on 
 - Single-line rows are always 28px (`control-compact`), with `caption` text (13 / 18px, weight 400), 14px icons (`icon-sm`) and 4px corners (`radius-sm`); icons in `text-secondary`; the shortcut right-aligned in `text-secondary`. Text starts at the start edge. No alternate density exists.
 - Rows and group labels use 8px inline padding, with an 8px icon-to-label gap. Leading icons do not reduce the start padding. A standalone trailing icon gets the shared 2px end correction, including in app-built rows; wrapped checks keep the 8px end inset. See [Floating-list items](../layout.md#floating-list-items).
 - A row with a description grows: the label, then the description in `caption` and `text-secondary`, with the row's vertical padding above and below. The icon and the check stay on the label's line.
-- A Separator has 6px above and below, the same as the popup padding, and runs edge to edge.
+- `Menu.Separator` uses the shared [floating-list separator spacing](../layout.md#floating-list-items) in root menus and submenus.
 - Rows keep their documented size on every input device; menus remain anchored floating lists, including submenus. The highlighted or keyboard-focused row uses `hover` with `radius-sm`, and so does a row whose menu is open (a SubmenuTrigger, or a `menuClasses().item` row that is a `Menu.Trigger`). Disabled rows and their icons use `text-disabled` without fading the whole row. `danger` rows use `danger`.
 - A ghost trigger keeps its `hover` background while the menu is open.
 - Opening and closing use the shared [Motion](../motion.md) fade and `space-1` offset over `duration-fade`. Both are immediate under reduced motion; item highlighting never animates.

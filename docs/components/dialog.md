@@ -43,7 +43,7 @@ Dialog and AlertDialog have the same parts.
 | --- | --- | --- |
 | `Root` | `Root` | Nothing. Holds the open state |
 | `Trigger` | `Trigger` | The control that opens it, usually a Button through `render` |
-| `Popup` | `Portal`, `Backdrop`, `Viewport`, `Popup` | The panel over a dimmed backdrop, portaled to the body. Dialog adds an X at the top right |
+| `Popup` | `Portal`, `Backdrop`, `Viewport`, `Popup` | The panel over a dimmed backdrop, portaled to the body. Dialog adds an X at the top inline-end corner |
 | `Title` | `Title` | An `<h2>` that names the dialog |
 | `Description` | `Description` | A `<p>` under the title |
 | `Close` | `Close` | A button that closes it, usually a Button through `render` |
@@ -78,8 +78,8 @@ Base UI's props pass through: `open`, `defaultOpen`, `onOpenChange`, `modal`, `d
 
 ## Style
 
-- `mu-popup` with `radius-2xl`, `space-5` padding, `dialog-width` wide; children stack `space-4` apart, and the Footer sits `space-6` under them. The backdrop is `overlay`.
-- Title: `title`. Description: `body` in `text-secondary`, `space-1` under the title, so the two read as one header. The X is a small ghost Button at `space-4` from the corner. The title leaves room for the same 24px close button on every input device.
+- `mu-popup` with `radius-2xl`, `space-5` padding, `dialog-width` wide; content blocks stack `space-4` apart. Adjacent fields in one group use the [form spacing](../layout.md#spacing). The Footer sits `space-6` below the content. The backdrop is `overlay`.
+- Title: `title`. Description: `body` in `text-secondary`, `space-1` under the title, so the two read as one header. The X is a 24px ghost Button inset `space-4` from the top and inline end. Reserve room on that same side so even a wrapped title clears the button in either [reading direction](../layout.md#reading-direction).
 - Opening and closing use the shared [Motion](../motion.md) fade and `space-1` offset over `duration-settle`; the backdrop fades with the same timing. A sheet uses `space-6` from the bottom, with square bottom corners and full-width buttons stacked with the action on top. Opening and closing are immediate under reduced motion, including the backdrop.
 - Long content scrolls the viewport around the panel.
 - `bare`: no padding, no gap and no X; the content is clipped to the radius. Set the width with `className` when it differs from `dialog-width`.
