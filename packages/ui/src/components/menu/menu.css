@@ -58,5 +58,4 @@
 .mu-menu-indicator > svg { color: var(--mu-text); }
 .mu-menu-item > svg:last-child { margin-inline-end: calc(var(--mu-row-padding-icon) - var(--mu-row-padding)); }
 
-.mu-menu-group-label { padding: var(--mu-group-label-start, var(--mu-space-2)) var(--mu-space-2) var(--mu-space-1); color: var(--mu-text-secondary); }
-.mu-menu-separator { height: 1px; margin: var(--mu-space-1) calc(var(--mu-popup-border-width, 1px) + var(--mu-radius-md) - var(--mu-radius-xl)); background-color: var(--mu-line); }
+.mu-menu-separator { margin-inline: calc(var(--mu-popup-border-width, 1px) + var(--mu-radius-md) - var(--mu-radius-xl)); }

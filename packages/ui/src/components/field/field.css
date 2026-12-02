@@ -2,7 +2,7 @@
 .mu-field-root { display: flex; flex-direction: column; gap: var(--mu-space-1); min-width: 0; }
 
 .mu-field-label { overflow-wrap: anywhere; color: var(--mu-text); }
-:where(.mu-popover-popup .mu-field-horizontal) > .mu-field-label { overflow-wrap: anywhere; color: var(--mu-text-secondary); }
+:where(.mu-popover-popup .mu-field-horizontal) > .mu-field-label { color: var(--mu-text-secondary); }
 .mu-field-item { display: flex; }
 /* A Checkbox, Switch or Radio inside the label sits beside its text. */
 .mu-field-label:where(:has(> .mu-checkbox, > .mu-switch, > .mu-radio)) {
@@ -12,8 +12,9 @@
   cursor: pointer;
 }
 .mu-field-label > :where(.mu-checkbox, .mu-radio, .mu-switch) {
+  position: relative;
   line-height: inherit;
-  margin-block-start: calc((1lh - var(--switch-h, var(--mu-row-check-box))) / 2);
+  inset-block-start: calc((1lh - var(--switch-h, var(--mu-row-check-box))) / 2);
 }
 .mu-field-label[data-disabled],
 .mu-field-label:where(:has(> .mu-checkbox[data-disabled], > .mu-switch[data-disabled], > .mu-radio[data-disabled])) { color: var(--mu-text-disabled); cursor: not-allowed; }

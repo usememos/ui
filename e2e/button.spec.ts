@@ -113,7 +113,7 @@ test('stays focusable and named while loading', async ({ page }) => {
   const row = page.locator('#button [data-variant="neutral"]');
   const loading = row.locator('button[data-loading]');
   await expect(loading).toHaveAttribute('data-loading-visible', '');
-  await expect(loading).toHaveAccessibleName(await loading.innerText());
+  await expect(loading).toHaveAccessibleName('Save');
   await expect(loading).toHaveAttribute('aria-busy', 'true');
   await loading.focus();
   await expect(loading).toBeFocused();

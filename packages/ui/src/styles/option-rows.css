@@ -28,5 +28,20 @@
 :is(.mu-menu-item, .mu-select-item, .mu-combobox-item)[data-disabled] { color: var(--mu-text-disabled); }
 :is(.mu-menu-item, .mu-select-item, .mu-combobox-item)[data-disabled] :where(svg, .mu-option-icon, .mu-menu-description, .mu-menu-shortcut, .mu-menu-indicator, .mu-select-indicator, .mu-combobox-indicator) { color: inherit; }
 
-/* The separator supplies the gap before the next group heading. */
-:where(.mu-menu-separator, .mu-select-separator, .mu-combobox-separator) + * { --mu-group-label-start: 0; }
+/* A separator owns the space between groups, including the gap to an adjacent heading. */
+.mu-menu-separator, .mu-select-separator, .mu-combobox-separator {
+  flex-shrink: 0;
+  height: 1px;
+  margin-block: var(--mu-space-1);
+  background-color: var(--mu-line);
+}
+.mu-menu-group-label, .mu-select-group-label, .mu-combobox-group-label {
+  padding: var(--mu-space-2) var(--mu-space-2) var(--mu-space-1);
+  color: var(--mu-text-secondary);
+}
+:where(.mu-menu-separator, .mu-select-separator, .mu-combobox-separator) + * {
+  &:is(.mu-menu-group-label, .mu-select-group-label, .mu-combobox-group-label),
+  > :is(.mu-menu-group-label, .mu-select-group-label, .mu-combobox-group-label):first-child,
+  > :where(.mu-menu-radio-group:first-child) > .mu-menu-group-label:first-child { padding-block-start: 0; }
+}
+:is(.mu-menu-group-label, .mu-select-group-label, .mu-combobox-group-label):where(:has(+ :is(.mu-menu-separator, .mu-select-separator, .mu-combobox-separator))) { padding-block-end: 0; }

@@ -34,6 +34,15 @@ test('Select and Combobox: sm list rows are 28px with row-radius highlights and 
   await expect.poll(async () => (await option.boundingBox())?.height).toBe(28);
   await expect(option).toHaveCSS('border-radius', '4px');
   expect(await page.locator('.mu-select-popup').evaluate((element) => { const style = getComputedStyle(element); return parseFloat(style.paddingTop) + parseFloat(style.borderTopWidth); })).toBe(6);
+  const separator = listbox.getByRole('separator');
+  const heading = listbox.getByText('Asia', { exact: true });
+  const line = (await separator.boundingBox())!;
+  expect((await heading.boundingBox())!.y - line.y - line.height).toBe(4);
+  await expect(heading).toHaveCSS('padding-top', '0px');
+  expect(await separator.evaluate(el => {
+    const box = el.getBoundingClientRect();
+    return document.elementFromPoint(box.left + 1, box.top + box.height / 2) === el;
+  })).toBe(true);
   await page.keyboard.press('Escape');
   await page.getByPlaceholder('Find a tag').click();
   await page.keyboard.press('ArrowDown');

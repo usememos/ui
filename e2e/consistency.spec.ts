@@ -160,3 +160,27 @@ test.describe('narrow composed content', () => {
     });
   }
 });
+
+test('RTL controls keep the thumb, close button and side drawers on their logical edge', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/?dir=rtl');
+  const control = page.locator('#field').getByRole('switch', { name: 'Compact mode' });
+  const thumb = control.locator('.mu-switch-thumb');
+  const track = (await control.boundingBox())!;
+  const off = (await thumb.boundingBox())!;
+  expect(track.x + track.width - off.x - off.width).toBeCloseTo(2);
+  await control.click();
+  expect((await thumb.boundingBox())!.x - track.x).toBeCloseTo(2);
+  await page.getByRole('button', { name: 'Create access token' }).click();
+  const dialog = page.getByRole('dialog');
+  const close = (await dialog.getByRole('button', { name: 'Close', exact: true }).boundingBox())!;
+  expect(close.x - (await dialog.boundingBox())!.x).toBeLessThan(20);
+  await page.keyboard.press('Escape');
+  for (const name of ['Open navigation', 'Note details']) {
+    await page.getByRole('button', { name, exact: true }).click();
+    const drawer = (await page.locator('.mu-drawer-popup').boundingBox())!;
+    if (name === 'Open navigation') expect(drawer.x + drawer.width).toBe(page.viewportSize()!.width);
+    else expect(drawer.x).toBe(0);
+    await page.keyboard.press('Escape');
+  }
+});

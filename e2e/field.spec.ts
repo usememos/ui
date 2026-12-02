@@ -87,3 +87,18 @@ for (const theme of themes) {
     });
   }
 }
+
+test('a narrow settings row leaves room for both the label and a long selected value', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await open(page);
+  const row = page.locator('#field .mu-field-horizontal').last();
+  const value = row.locator('.mu-select-value');
+  await value.evaluate(el => { el.textContent = 'Everyone in my organization and all invited collaborators'; });
+  const label = (await row.locator('label').boundingBox())!;
+  const trigger = (await row.getByRole('combobox').boundingBox())!;
+  const outer = (await row.boundingBox())!;
+  expect(label.width).toBeGreaterThan(0);
+  expect(label.x + label.width + 16).toBeCloseTo(trigger.x);
+  expect(trigger.x + trigger.width).toBeCloseTo(outer.x + outer.width);
+  expect(await value.evaluate(el => el.clientWidth < el.scrollWidth)).toBe(true);
+});

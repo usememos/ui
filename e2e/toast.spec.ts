@@ -32,3 +32,21 @@ test('Toast: a toast behind hides its text at once and shows its edge; fanned ou
   await expect(behind).toHaveCSS('opacity', '1');
   await expect(behind.locator('..')).toHaveCSS('border-top-color', 'oklch(0.858 0.006 95)');
 });
+
+test('a narrow toast wraps an unbroken address without clipping the message or close action', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await open(page);
+  await page.locator('#toast').getByRole('button', { name: 'Fail' }).click();
+  const toast = page.locator('.mu-toast');
+  const text = toast.locator('.mu-toast-description');
+  await text.evaluate(el => { el.textContent = 'https://memos.example.com/attachments/' + 'a'.repeat(96); });
+  expect(await text.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+  await expect.poll(async () => {
+    const message = (await text.boundingBox())!;
+    const box = (await toast.boundingBox())!;
+    return message.y + message.height <= box.y + box.height;
+  }).toBe(true);
+  await toast.locator('.mu-toast-close').click();
+  await expect(toast).toBeHidden();
+});

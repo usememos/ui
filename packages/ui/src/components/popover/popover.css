@@ -21,3 +21,4 @@
 .mu-popover-list > .mu-popover-title { padding: var(--mu-space-2) var(--mu-space-2) 0; }
 .mu-popover-list > .mu-popover-description { margin: 0; padding: 0 var(--mu-space-2) var(--mu-space-2); }
 .mu-popover-list > .mu-popover-description:where(:has(+ .mu-menu-separator)) { padding-block-end: 0; }
+.mu-popover-list > :where(.mu-menu-separator) + .mu-popover-title { padding-block-start: 0; }
