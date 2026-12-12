@@ -221,6 +221,8 @@ Two breakpoints. They are values, not tokens: CSS custom properties can't be use
 | --- | --- | --- |
 | `layer-popup` | 50 | Menus, select lists, popovers, tooltips. Equal to `layer-overlay` on purpose: the one opened last is on top, so a menu opened inside a dialog shows above it |
 | `layer-overlay` | 50 | Dialogs, sheets and their backdrops |
-| `layer-toast` | 60 | Toasts, above everything |
+| `layer-toast` | 60 | Toasts, above other overlays |
+
+The [Toast](components/toast.md) close tooltip uses `layer-toast + 1` so the stack cannot cover its label. Other tooltips stay on `layer-popup`.
 
 Use these tokens for every `z-index`. Don't invent new layers in product code.

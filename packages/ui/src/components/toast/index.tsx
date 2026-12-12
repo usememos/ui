@@ -59,7 +59,7 @@ function ToastList({ closeLabel, container }: Pick<ViewportProps, 'container'> &
             <BaseToast.Description className="mu-toast-description mu-caption" />
           </div>
           <BaseToast.Action className={cx('mu-toast-action', buttonClasses({ variant: 'neutral', size: 'sm' }))} />
-          <IconTooltip label={closeLabel} container={container}>
+          <IconTooltip label={closeLabel} container={container} popupClassName="mu-toast-close-tooltip">
             <BaseToast.Close className="mu-toast-close" render={<Button variant="ghost" size="sm" icon={<X />} aria-label={closeLabel} />} />
           </IconTooltip>
         </BaseToast.Content>

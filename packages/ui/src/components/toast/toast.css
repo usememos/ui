@@ -12,6 +12,9 @@
   .mu-toast-viewport { top: max(var(--mu-space-4), env(safe-area-inset-top)); right: var(--mu-space-4); left: var(--mu-space-4); width: auto; }
 }
 
+/* The portaled tooltip's positioner owns its stacking context. */
+.mu-positioner:where(:has(> .mu-toast-close-tooltip)) { z-index: calc(var(--mu-layer-toast) + 1); }
+
 /* Collapsed, the toasts behind peek out below the front one; hovering or focusing the viewport fans them out downward. */
 .mu-toast {
   --mu-control-border-width: 1px;

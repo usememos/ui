@@ -155,6 +155,7 @@ test.describe('on a phone', () => {
 for (const theme of themes) {
   test(`built-in close tooltips preserve keyboard activation in ${theme}`, async ({ page }) => {
     await open(page, { theme });
+    const tooltip = page.locator('.mu-tooltip-popup[data-open]');
     await page.keyboard.press('Tab');
     for (const [name, selector] of [['Create access token', '.mu-dialog-x'], ['Note details', '.mu-drawer-x']] as const) {
       const trigger = page.getByRole('button', { name, exact: true });
@@ -164,7 +165,8 @@ for (const theme of themes) {
       await page.keyboard.press('Shift+Tab');
       await page.keyboard.press('Tab');
       await expect(close).toBeFocused();
-      await expect(page.locator('.mu-tooltip-popup[data-open]')).toHaveText('Close');
+      await expect(tooltip).toHaveText('Close');
+      await expect(tooltip.locator('..')).toHaveCSS('z-index', '50');
       await page.keyboard.press('Enter');
       await expect(close).toHaveCount(0);
       await expect(trigger).toBeFocused();
@@ -172,7 +174,13 @@ for (const theme of themes) {
     await page.locator('#toast').getByRole('button', { name: 'Fail', exact: true }).click();
     const close = page.locator('.mu-toast-close');
     await close.hover();
-    await expect(page.locator('.mu-tooltip-popup[data-open]')).toHaveText('Close');
+    await expect(tooltip).toHaveText('Close');
+    await expect(tooltip).toHaveCSS('opacity', '1');
+    // The bottom of the label overlaps the toast even when its center is clear.
+    expect(await tooltip.evaluate(el => {
+      const box = el.getBoundingClientRect();
+      return document.elementFromPoint(box.left + box.width / 2, box.bottom - 3) === el;
+    })).toBe(true);
     await close.click();
     await expect(page.locator('.mu-toast')).toHaveCount(0);
   });
