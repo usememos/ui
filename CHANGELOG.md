@@ -2,7 +2,9 @@
 
 Changes to `@usememos/ui` that an app can see. New entries go under "Unreleased"; when a release ships, that heading becomes its version (see "Releasing" in `AGENTS.md`). Breaking changes are also marked with `!` in their commit.
 
-## Unreleased
+## 26.12.2
+
+Published 12 December 2026.
 
 - Disabled Buttons keep their variant’s visual hierarchy. Ghost buttons stay transparent and use stronger text and icons when enabled. Disabled primary and danger buttons keep a subtle fill, while neutral buttons keep their border.
 
