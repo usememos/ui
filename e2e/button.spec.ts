@@ -4,25 +4,41 @@ import { open, themes } from './helpers';
 const save = (page: import('@playwright/test').Page) => page.locator('#button [data-variant="neutral"] button').first();
 
 for (const theme of themes) {
-  test(`disabled ghost actions share the disabled surface in ${theme}`, async ({ page }) => {
+  test(`disabled buttons retain their variant and dimensions in ${theme}`, async ({ page }) => {
     await open(page, { theme });
     await page.mouse.move(0, 0);
-    const row = page.locator('#button [data-variant="ghost"]');
-    const disabled = row.locator('button[data-disabled]:not([data-loading])');
-    const enabled = row.locator('button').first();
-    const well = theme === 'light' ? 'oklch(0.934 0.008 95)' : 'rgb(37, 37, 37)';
+    const transparent = 'rgba(0, 0, 0, 0)';
     const edge = theme === 'light' ? 'oklch(0.858 0.006 95)' : 'rgb(52, 52, 52)';
-    await expect(disabled).toBeDisabled();
-    await expect(disabled).toHaveCSS('background-color', well);
-    await expect(disabled).toHaveCSS('border-top-color', edge);
-    await expect(enabled).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
-    const before = await disabled.boundingBox();
-    await disabled.hover();
-    await page.mouse.down();
-    await expect(disabled).toHaveCSS('background-color', well);
-    await expect(disabled).toHaveCSS('border-top-color', edge);
-    expect(await disabled.boundingBox()).toEqual(before);
-    await page.mouse.up();
+    const fills = {
+      primary: theme === 'light' ? 'oklch(0.934 0.008 95)' : 'rgb(37, 37, 37)',
+      neutral: theme === 'light' ? 'rgb(255, 255, 255)' : 'rgb(26, 26, 26)',
+      ghost: transparent,
+      danger: theme === 'light' ? 'rgb(251, 234, 234)' : 'rgb(44, 22, 22)',
+    };
+    for (const [variant, fill] of Object.entries(fills)) {
+      const row = page.locator(`#button [data-variant="${variant}"]`);
+      for (const selector of ['button:not(.mu-button-icon)', 'button.mu-button-icon']) {
+        const enabled = row.locator(`${selector}:not([data-disabled])`).first();
+        const disabled = row.locator(`${selector}[data-disabled]:not([data-loading])`);
+        const border = variant === 'neutral' ? edge : transparent;
+        if (variant === 'ghost') {
+          await expect(enabled).toHaveCSS('color', theme === 'light' ? 'rgb(26, 26, 26)' : 'rgb(237, 237, 237)');
+          await expect(enabled).toHaveCSS('background-color', transparent);
+        }
+        await expect(disabled).toBeDisabled();
+        await expect(disabled).toHaveCSS('background-color', fill);
+        await expect(disabled).toHaveCSS('border-top-color', border);
+        const before = await disabled.boundingBox();
+        const { width, height } = (await enabled.boundingBox())!;
+        expect(before).toMatchObject({ width, height });
+        await disabled.hover();
+        await page.mouse.down();
+        await expect(disabled).toHaveCSS('background-color', fill);
+        await expect(disabled).toHaveCSS('border-top-color', border);
+        expect(await disabled.boundingBox()).toEqual(before);
+        await page.mouse.up();
+      }
+    }
   });
 
   test(`actions reuse their hover highlight while held without moving in ${theme}`, async ({ page }) => {

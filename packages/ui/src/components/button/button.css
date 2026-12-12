@@ -37,7 +37,7 @@
   .mu-button:hover:not([data-disabled]) { background-color: var(--mu-key-hover); }
   .mu-button-primary:hover:not([data-disabled]) { background-color: var(--mu-primary-hover); }
   .mu-button-danger:hover:not([data-disabled]) { background-color: var(--mu-danger-key); }
-  .mu-button-ghost:hover:not([data-disabled]) { background-color: var(--mu-hover); color: var(--mu-text); }
+  .mu-button-ghost:hover:not([data-disabled]) { background-color: var(--mu-hover); }
 }
 
 .mu-button:active:not([data-disabled]) { background-color: var(--mu-key-hover); }
@@ -50,11 +50,14 @@
 .mu-button-danger:active:not([data-disabled]) { background-color: var(--mu-danger-key); }
 
 /* Ghost: no visible boundary at rest. */
-.mu-button-ghost { border-color: transparent; color: var(--mu-text-secondary); background-color: transparent; }
+.mu-button-ghost { border-color: transparent; background-color: transparent; }
 /* A ghost trigger stays highlighted while its menu or popover is open. */
-.mu-button-ghost[data-popup-open] { background-color: var(--mu-hover); color: var(--mu-text); }
+.mu-button-ghost[data-popup-open]:not([data-disabled]) { background-color: var(--mu-hover); }
 .mu-button-ghost:active:not([data-disabled]) { background-color: var(--mu-hover); }
 
-.mu-button[data-disabled]:not([data-loading]) { --mu-control-focus: var(--mu-focus); background-color: var(--mu-well); border-color: var(--mu-edge); color: var(--mu-text-disabled); cursor: not-allowed; }
+.mu-button[data-disabled]:not([data-loading]) { --mu-control-focus: var(--mu-focus); color: var(--mu-text-disabled); cursor: not-allowed; }
+.mu-button-primary[data-disabled]:not([data-loading]) { background-color: var(--mu-well); }
+.mu-button-neutral[data-disabled]:not([data-loading]) { background-color: var(--mu-surface); }
+.mu-button-danger[data-disabled]:not([data-loading]) { background-color: var(--mu-danger-soft); }
 
 .mu-button[data-loading] { cursor: progress; }

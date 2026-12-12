@@ -47,11 +47,11 @@ Wraps Base UI's [Button](https://base-ui.com/react/components/button): `disabled
 
 ## Style
 
-- A flat control: 20, 24 or 32px tall. `primary` is an ink key with `on-primary` text; `neutral` a `key` with a quiet `edge` boundary; `ghost` flat `text-secondary` with `hover` on hover; `danger` a `danger-key` with `on-danger` text.
+- A flat control: 20, 24 or 32px tall. `primary` is an ink key with `on-primary` text; `neutral` a `key` with a quiet `edge` boundary; `ghost` flat `text` with `hover` on hover; `danger` a `danger-key` with `on-danger` text.
 - A neutral button keeps its quiet `edge` on hover; its `key-hover` fill provides feedback. Keyboard focus changes the 1px edge to ink; filled actions retain their contrasting focus edge.
 - `shape="pill"` uses `radius-full` and equal size-row horizontal padding, even with an icon beside a label. Default shape and padding stay unchanged.
 - Only an icon: square (circular with `shape="pill"`). With the default shape, the side with an icon (`icon` at the start, `iconEnd` at the end) has 2px less padding.
 - Hover and press reuse one immediate highlight: `key-hover` for neutral, `hover` for ghost, `primary-hover` for primary; danger retains `danger-key`. Holding the pointer adds no new boundary. Keyboard focus owns the contrasting edge. No color fade, translation, scale or brightness filter.
 - Follow the [loading state](../states.md). Set `aria-busy` and `aria-disabled` immediately, ignore presses and keep focus. After 300ms, replace the leading icon with a Spinner, or the trailing icon if it is the only icon. Any accompanying text stays in place.
 - For a text-only Button, the label determines the width throughout. While the Spinner is visible, center it in the button and visually hide the label while preserving its accessible name and layout space. The idle button needs no icon slot. Restore the label as soon as loading ends.
-- Disabled: every variant uses `text-disabled` text, a `well` fill and a quiet `edge`, including ghost buttons. This keeps disabled toolbar actions distinct from enabled ghost actions without dimming the text. Opacity stays 1.
+- Disabled labels and icons use `text-disabled` at full opacity. Keep the [disabled surface for each variant](../depth.md#rules), including on icon-only buttons. Ghost stays transparent so unavailable actions never gain a box.

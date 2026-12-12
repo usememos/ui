@@ -10,7 +10,7 @@ Behavioral states are complete, but they do not each require a different appeara
 | Selected (one of several) | A flat `key` fill in a quiet well that updates immediately to the chosen item, with `text` for its label and icon; no visible group or selected-key border in normal colors. Hover only changes label and icon contrast; focus reuses `mu-focus` |
 | Checked | A flat `primary` fill with an `on-primary` mark |
 | Loading | Block activation immediately. Keep the button’s outer width and height and the positions of adjacent actions stable through loading and completion. After 300ms show the [Button spinner](components/button.md#style) within that box |
-| Disabled | `text-disabled` text, quiet borders and `well` on all Button variants and other filled controls; no whole-control opacity, hover or press response |
+| Disabled | `text-disabled` text and icons, [variant-specific Button surfaces](depth.md#rules) and `well` on other filled controls; no whole-control opacity, hover or press response |
 | Invalid | A `danger` edge on the field, plus an error line with an icon under it |
 | Focus (field) | The caret or text selection identifies typing focus. Border and surface stay the same under mouse and keyboard focus, with no ring or animation. Invalid fields keep their danger edge; forced colors uses a 2px system edge |
 | Focus (everything else) | Reuse the shared 1px border on `:focus-visible`; primary/checked fills use `on-primary`, danger buttons use `on-danger`; text links get a double underline. Invalid non-text controls reuse the same focus edge; their error message keeps communicating the error |
@@ -55,7 +55,7 @@ Supporting text outside an unavailable control is still information: a Field hin
 
 | Component family | Default feedback |
 | --- | --- |
-| Actions: Button and Link | Shared fill, edge or underline feedback, without movement or filters. All Button variants share the disabled well and edge |
+| Actions: Button and Link | Shared fill, edge or underline feedback, without movement or filters. Disabled Buttons retain their variant’s boundary and use a quieter fill or stay transparent |
 | Fields: Input, Textarea and Combobox input | Keep the border, surface and geometry fixed through hover, focus and press. The caret or text selection indicates typing focus; validation alone recolors the ordinary edge |
 | Choices: Checkbox, Radio, Switch, Toggle, ToggleGroup and Tabs | Keep the saved state explicit through a mark, knob position or selected fill. Do not resize on press or imitate selection before activation |
 | Actionable rows: Menu, Select, Combobox options and List.ItemButton | Use the shared highlighted fill. Keep Base UI's interaction behavior |

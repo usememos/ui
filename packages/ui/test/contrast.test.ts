@@ -8,7 +8,7 @@ const themes = ['light', 'dark'] as const;
 /** Text colors and the backgrounds each one is used on. */
 const pairs: [text: string, backgrounds: string[]][] = [
   ['text', ['canvas', 'surface', 'well', 'hover', 'key', 'key-hover', 'selected']],
-  ['text-disabled', ['canvas', 'surface', 'well', 'key', 'selected']],
+  ['text-disabled', ['canvas', 'surface', 'well', 'key', 'selected', 'danger-soft']],
   ['text-secondary', ['canvas', 'surface', 'well', 'hover', 'key', 'key-hover', 'selected']],
   ['on-primary', ['primary', 'primary-hover']],
   ['on-danger', ['danger-key']],

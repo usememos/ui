@@ -1,4 +1,4 @@
-import { Button, buttonClasses, type ButtonVariant } from '@usememos/ui';
+import { Button, buttonClasses, type ButtonVariant, Tooltip } from '@usememos/ui';
 import { ArrowRight, ChevronDown, Ellipsis, Plus, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import type { SectionProps } from '.';
@@ -29,8 +29,12 @@ export function ButtonSection({ size }: SectionProps) {
             Save
           </Button>
           <Button variant={variant} size={size} disabled>
-            Save
+            {variant === 'danger' ? 'Delete' : 'Save'}
           </Button>
+          <Tooltip.Root>
+            <Tooltip.Trigger render={<Button variant={variant} size={size} icon={<Ellipsis />} aria-label="More actions" disabled />} />
+            <Tooltip.Popup>More actions</Tooltip.Popup>
+          </Tooltip.Root>
         </div>
       ))}
       <div className="pg-row" data-shape="pill">
